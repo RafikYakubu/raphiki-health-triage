@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raphiki Inc</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="path/to/font-awesome/css/font-awesome.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!--Header-->
+        <div class="header">
+            <h1>Raphiki Health Triage</h1>
+            <p>Your symptom-to-care navigation tool</p>
+        </div>
+
+        <!--Welcome screen-->
+        <div class="content text-center" id="welcomeScreen">
+            <div class="welcome-icon"><i class="fa-regular fa-hospital"></i></div>
+            <h2>Welcome to Raphiki Health Triage</h2>
+            <p class="welcome-text">
+                Get personalized care recommendations based on your symptoms. We'll help you determine whether you need emergency care, a doctor visit, pharmacist consultation, or can manage at home.
+            </p>
+            
+            <div class="disclaimer">
+                <div class="disclaimer-content">
+                    <span class="disclaimer-icon"><i class="fa-solid fa-circle-info"></i></span>
+                    <div>
+                        <h3>Important Disclaimer</h3>
+                    <p>
+                        This tool provides educational guidance only and is <strong>not a substitute for professional medical advice, diagnosis, or treatment</strong>. Always consult qualified healthcare providers for medical decisions. In case of emergency, call 911 immediately.
+                    </p>
+                </div>
+                </div>
+            </div>
+        
+
+        <button class="btn-primary" onclick="startAssessment()">
+            Get Started
+            <span><i class="fa-solid fa-share"></i></span>
+        </button>
+    </div>
+
+    <!--Symptom selection Screen-->
+     <div id="symptomScreen" class="content hidden">
+            <h2 style="text-align: left;">What symptoms are you experiencing?</h2>
+            <div class="symptoms-grid" id="symptomsGrid"></div>
+    </div>
+     <!-- Questions Screen -->
+        <div id="questionsScreen" class="content hidden">
+            <div class="question-header">
+                <div class="question-header-icon" id="currentSymptomIcon"></div>
+                <div>
+                    <h3 class="question-title" id="currentSymptomName"></h3>
+                    <p class="question-progress" id="questionProgress"></p>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="question-text" id="questionText"></h3>
+                <div class="options" id="optionsContainer"></div>
+            </div>
+
+            <div class="navigation">
+                <button class="btn-secondary" onclick="goBack()">
+                    <span>←</span>
+                    Back
+                </button>
+                <button class="btn-next" id="nextBtn" onclick="nextQuestion()" disabled>
+                    <span id="nextBtnText">Next</span>
+                    <span>→</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="resultsScreen" class="content hidden">
+            <div id="resultCard" class="result-card">
+                <div class="result-header">
+                    <div class="result-icon" id="resultIcon"></div>
+                    <div>
+                        <h2 class="result-title" id="resultTitle"></h2>
+                        <p class="result-timeframe" id="resultTimeframe"></p>
+                    </div>
+                </div>
+                <p class="result-action" id="resultAction"></p>
+            </div>
+
+            <div id="otcSection" class="hidden">
+                <div class="otc-recommendations">
+                    <h3 class="otc-title">
+                        <span>💊</span>
+                        OTC Treatment Options
+                    </h3>
+                    <ul class="otc-list" id="otcList"></ul>
+                    <p class="otc-note" id="otcNote"></p>
+                </div>
+            </div>
+
+            <div class="monitoring-info">
+                <h3 class="monitoring-title">What to Monitor</h3>
+                <p class="monitoring-text" id="monitoringText"></p>
+            </div>
+
+            <button class="btn-restart" onclick="restartAssessment()">
+                <span>🏠</span>
+                Start New Assessment
+            </button>
+
+            <div class="final-disclaimer">
+                Remember: This tool provides guidance only. Always trust your instincts - if something feels seriously wrong, seek immediate medical attention.
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p class="copyright">© 2026 Raphiki Incorporation. All rights reserved.</p>
+                <div class="social-links">
+                    <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                        <i class="fa-brands fa-facebook"></i>
+                    </a>
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                        <i class="fa-brands fa-linkedin"></i>
+                    </a>
+                    <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+                        <i class="fa-brands fa-twitter"></i>
+                    </a>
+                    <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+<script src="index.js"></script>
+</body>
+</html>
